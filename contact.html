@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - InfinityReads</title>
+<style>
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    min-height: 100vh;
+}
+header {
+    width: 100%;
+    background: #333;
+    color: white;
+    padding: 10px 0;
+    text-align: center;
+}
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+}
+main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 40px 0;
+    background: white;
+}
+.contact-form {
+    width: 90%;
+    max-width: 600px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    text-align: left;
+}
+.contact-form label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.contact-form button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #444;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.contact-form button:hover {
+    background: #222;
+}
+footer {
+    width: 100%;
+    background: #333;
+    color: white;
+    padding: 10px 0;
+    text-align: center;
+    margin-top: auto;
+}
+#responseMessage {
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Contact Us</h1>
+    <nav>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="add_to_cart.html">Add to Cart</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h2>We'd Love to Hear From You!</h2>
+    <div class="contact-form">
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" placeholder="Your Name" required>
+
+        <label for="email">Your Gmail:</label>
+        <input type="email" id="email" placeholder="example@gmail.com" required>
+
+        <label for="message">Type Your Message Here:</label>
+        <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+
+        <button onclick="submitForm()">Submit</button>
+    </div>
+    <p id="responseMessage"></p>
+</main>
+
+<footer>
+    <p>&copy; 2025 InfinityReads. All Rights Reserved.</p>
+</footer>
+
+<script>
+// Function to handle form submission
+function submitForm() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const responseMessage = document.getElementById("responseMessage");
+
+    // Input validation
+    if (!name || !email || !message) {
+        responseMessage.style.color = "red";
+        responseMessage.textContent = "Please fill in all fields.";
+        return;
+    }
+
+    // Gmail validation
+    if (!email.endsWith("@gmail.com")) {
+        responseMessage.style.color = "red";
+        responseMessage.textContent = "Please use a valid Gmail address (ending with @gmail.com).";
+        return;
+    }
+
+    // ===== Using HTML5 Geolocation Web API =====
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            // Success callback
+            (position) => {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+
+                // ===== Using Reverse Geocoding Web API (OpenStreetMap Nominatim) =====
+                fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`)
+                .then(res => res.json())
+                .then(data => {
+                    const location = data.address.city 
+                                  || data.address.town 
+                                  || data.address.village 
+                                  || data.address.state 
+                                  || data.address.country 
+                                  || "your area";
+                    
+                    responseMessage.style.color = "green";
+                    responseMessage.textContent = `Thank you, ${name}! from ${location}.`;
+
+                    // Clear form after submission
+                    document.getElementById("name").value = "";
+                    document.getElementById("email").value = "";
+                    document.getElementById("message").value = "";
+                })
+                .catch(() => {
+                    responseMessage.style.color = "green";
+                    responseMessage.textContent = `Thank you, ${name}!`;
+                });
+            },
+
+            // Error callback
+            (error) => {
+                responseMessage.style.color = "green";
+                responseMessage.textContent = `Thank you, ${name}! (Location access denied.)`;
+            }
+        );
+    } else {
+        responseMessage.style.color = "red";
+        responseMessage.textContent = "Geolocation is not supported by this browser.";
+    }
+}
+</script>
+
+</body>
+</html>

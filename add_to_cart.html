@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorites - InfinityReads</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin: 0;
+            font-family: Lara;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+        }
+        header {
+            width: 100%;
+            background: #333;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+        nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+        }
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            padding: 50px 0;
+            background: white;
+        }
+        .favorites-container {
+            width: 90%;
+            max-width: 1200px;
+        }
+        .book-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            width: 100%;
+        }
+        .book {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            flex: 1;
+            max-width: 250px;
+            margin: 20px;
+            position: relative;
+        }
+        .book img {
+            width: 100px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .remove-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: red;
+        }
+        .add-cart-btn {
+            padding: 5px 10px;
+            margin: 5px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .add-cart-btn:hover {
+            background-color: #218838;
+        }
+
+        footer {
+            width: 100%;
+            background: #333;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Add to Cart</h1>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="add_to_cart.html">Add to Cart</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <h2>Loved a book?Add it to your cart and grab it later!</h2>
+        <div class="favorites-container">
+            <div class="book-section" id="favorites-list">
+                <!-- Favorite books will be displayed here -->
+            </div>
+        </div>
+        <!-- Cart total -->
+        <h3>Total Price: $<span id="totalPrice">0.00</span></h3>
+        <button id="clearCartBtn" style="padding:10px; margin:20px;">Remove All</button>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 InfinityReads. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const favoritesList = document.getElementById("favorites-list");
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // --- Display all liked books ---
+    if (cart.length === 0) {
+        favoritesList.innerHTML = "<p>No liked books yet!</p>";
+    } else {
+        cart.forEach(book => {
+            const bookDiv = document.createElement("div");
+            bookDiv.classList.add("book");
+            bookDiv.innerHTML = `
+                <img src="${book.imgSrc}" alt="${book.title}">
+                <p><strong>${book.title}</strong></p>
+                <p>Price: $${book.price.toFixed(2)}</p>
+                <button class="remove-btn" onclick="removeBook('${book.title}')">❌</button>
+            `;
+            favoritesList.appendChild(bookDiv);
+        });
+    }
+
+    // --- Calculate total price ---
+    const total = cart.reduce((sum, book) => sum + book.price, 0);
+    document.getElementById("totalPrice").textContent = total.toFixed(2);
+
+    // --- Clear all button ---
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+        localStorage.removeItem("cart");
+        localStorage.removeItem("favorites");
+        location.reload();
+    });
+});
+
+// --- Remove single book function ---
+function removeBook(title) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart = cart.filter(book => book.title !== title);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    localStorage.setItem("favorites", JSON.stringify(cart));
+    location.reload();
+}
+</script>
+
+</body>
+</html>

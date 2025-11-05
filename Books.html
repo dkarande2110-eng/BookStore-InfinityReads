@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books - InfinityReads</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin: 0;
+            font-family: Lara;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+        }
+        header {
+            width: 100%;
+            background: #333;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+        nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+        }
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            padding: 50px 0;
+            background: white;
+        }
+        .genre-section {
+            width: 90%;
+            max-width: 1200px;
+        }
+        .genre {
+            margin-bottom: 30px;
+        }
+        .genre h3 {
+            background: #444;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            width: fit-content;
+            text-align: left;
+            margin-left: 20px;
+        }
+        .book-section {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+        .book {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            flex: 1;
+            max-width: 250px;
+            margin: 0 40px;
+            position: relative;
+        }
+        .book img {
+            width: 100px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .favorite-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+        }
+        footer {
+            width: 100%;
+            background: #333;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+            margin-top: auto;
+        }
+        h2 {
+            text-align: center;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Books</h1>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="add_to_cart.html">Add to Cart</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <h2>Explore Our Collection of Amazing Books!</h2>
+
+        <!-- Search bar -->
+        <input type="text" id="search" placeholder="Search books..." style="padding:10px; margin:20px; width:300px;">
+
+        <!-- Random book section -->
+        <div id="random-book" style="margin: 20px 0; font-size: 20px; font-weight: bold;"></div>
+
+        <!-- Genre Filter -->
+        <label for="genreSelect">Filter by Genre:</label>
+        <select id="genreSelect" style="padding:10px; margin:10px;">
+            <option value="All">All</option>
+            <option value="Fiction">Fiction</option>
+            <option value="Mystery">Mystery</option>
+            <option value="Science Fiction">Science Fiction</option>
+            <option value="History">History</option>
+            <option value="Thriller">Thriller</option>
+        </select>
+
+        <!-- Sort by Price -->
+        <button id="sortPriceBtn" style="padding:10px; margin:10px;">Sort by Price ↑</button>
+
+        <!-- Book list will be generated here by JavaScript -->
+        <div id="book-list" class="genre-section"></div>
+        <!-- Cart total -->
+        <h3>Total Price: $<span id="totalPrice">0.00</span></h3>
+        <button id="clearCartBtn" style="padding:10px; margin:20px;">Remove All</button>
+
+    </main>
+
+    
+    <footer>
+        <p>&copy; 2025 InfinityReads. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
